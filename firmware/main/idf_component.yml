@@ -1,0 +1,11 @@
+dependencies:
+  idf: ">=6.0"
+  # Waveshare's board support package for the ESP32-S3-Touch-AMOLED-1.8: 368x448 display (CO5300 init,
+  # used for both board versions), touch (FT3168 on V1, CST820 on V2, found at start-up), TCA9554, ES8311.
+  waveshare/esp32_s3_touch_amoled_1_8: "^2.0.3"
+  espressif/esp_codec_dev: "~1.5"
+  espressif/esp_lcd_touch: "^1.1"   # display.c adds the touch chip to LVGL itself
+  espressif/esp_lvgl_port: "^2"
+  espressif/cjson: "*"
+  # The puck's voice: SVOX Pico, made on the puck itself (Apache-2.0).
+  jmattsson/picotts: "~1.1.4"

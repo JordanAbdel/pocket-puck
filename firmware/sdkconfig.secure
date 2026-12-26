@@ -1,0 +1,6 @@
+# Added on top of sdkconfig.defaults by tools/flash.sh --encrypt.
+# Encrypts the settings (Wi-Fi password, ChatGPT sign-in, speech key) with a key that
+# the chip makes itself and burns into eFuse key block 0 on first boot. PERMANENT.
+CONFIG_NVS_ENCRYPTION=y
+CONFIG_NVS_SEC_KEY_PROTECT_USING_HMAC=y
+CONFIG_NVS_SEC_HMAC_EFUSE_KEY_ID=0

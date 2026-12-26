@@ -1,0 +1,32 @@
+menu "Pocket puck"
+
+config GADGET_TEST
+    bool "Test build: talk to stand-in servers"
+    default n
+    help
+        Sends ChatGPT requests to the addresses below instead of OpenAI and adds "talk <ms>" to
+        the USB console. For test_host/gpt/fake_openai.py. Never hand over a puck built like this.
+
+config GADGET_API_BASE
+    string "Address of the OpenAI API" if GADGET_TEST
+    default "https://api.openai.com/v1"
+
+config GADGET_TOKEN_URL
+    string "Address that renews the ChatGPT sign-in" if GADGET_TEST
+    default "https://auth.openai.com/api/accounts/oauth/token"
+
+config GADGET_PLAYBACK_BUFFER_KB
+    int "Speaker buffer in PSRAM (KB)"
+    default 512
+    help
+        Speech made faster than it plays waits here. 512 KB is about 16 s at 16 kHz.
+
+config GADGET_MIC_GAIN_DB
+    int "Microphone gain (dB)"
+    default 30
+
+config GADGET_SPEAKER_VOLUME
+    int "Speaker volume (0-100)"
+    default 75
+
+endmenu
